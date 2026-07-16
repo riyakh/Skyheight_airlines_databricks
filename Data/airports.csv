@@ -1,0 +1,13 @@
+airport_code,airport_name,city,country,timezone,latitude,longitude
+JFK,John F Kennedy International Airport,New York,USA,America/New_York,40.6413,-73.7781
+LAX,Los Angeles International Airport,Los Angeles,USA,America/Los_Angeles,33.9416,-118.4085
+ORD,O'Hare International Airport,Chicago,USA,America/Chicago,41.9742,-87.9073
+DFW,Dallas Fort Worth International Airport,Dallas,USA,America/Chicago,32.8998,-97.0403
+DEN,Denver International Airport,Denver,USA,America/Denver,39.8561,-104.6737
+SFO,San Francisco International Airport,San Francisco,USA,America/Los_Angeles,37.6213,-122.379
+SEA,Seattle-Tacoma International Airport,Seattle,USA,America/Los_Angeles,47.4502,-122.3088
+LAS,McCarran International Airport,Las Vegas,USA,America/Los_Angeles,36.084,-115.1537
+MIA,Miami International Airport,Miami,USA,America/New_York,25.7959,-80.287
+ATL,Hartsfield-Jackson Atlanta International Airport,Atlanta,USA,America/New_York,33.6407,-84.4277
+BOS,Boston Logan International Airport,Boston,USA,America/New_York,42.3656,-71.0096
+PHX,Phoenix Sky Harbor International Airport,Phoenix,USA,America/Phoenix,33.4484,-112.074
