@@ -1,0 +1,148 @@
+{
+  "name": "SkyHeight Airlines Executive Dashboard",
+  "description": "Executive dashboard with 12 widgets displaying key operational and financial metrics",
+  "datasets": [
+    {
+      "name": "kpi_summary",
+      "displayName": "Executive KPI Summary",
+      "query": "SELECT\n  SUM(total_revenue) as total_revenue,\n  SUM(total_bookings) as total_bookings,\n  SUM(unique_passengers) as total_passengers,\n  AVG(avg_fare) as avg_fare\nFROM\n  workspace.skyheight_gold.gold_revenue_summary"
+    },
+    {
+      "name": "flight_performance",
+      "displayName": "Flight Performance Metrics",
+      "query": "SELECT\n  flight_date,\n  total_flights,\n  completed_flights,\n  cancelled_flights,\n  on_time_flights,\n  delayed_flights,\n  avg_delay_minutes,\n  on_time_percentage,\n  cancellation_rate,\n  weather_delays,\n  technical_delays,\n  air_traffic_delays,\n  crew_delays\nFROM\n  workspace.skyheight_gold.gold_flight_performance_daily\nORDER BY\n  flight_date DESC"
+    },
+    {
+      "name": "revenue_summary",
+      "displayName": "Revenue Summary",
+      "query": "SELECT\n  booking_date,\n  booking_class,\n  total_revenue,\n  total_bookings,\n  unique_passengers,\n  avg_fare\nFROM\n  workspace.skyheight_gold.gold_revenue_summary\nORDER BY\n  booking_date DESC"
+    },
+    {
+      "name": "route_metrics",
+      "displayName": "Route Performance",
+      "query": "SELECT\n  origin_airport,\n  destination_airport,\n  CONCAT(origin_airport, '-', destination_airport) as route,\n  total_flights,\n  completed_flights,\n  total_revenue,\n  avg_revenue_per_flight,\n  load_factor_percentage,\n  avg_delay_minutes,\n  on_time_flights,\n  delayed_flights,\n  total_passengers\nFROM\n  workspace.skyheight_gold.gold_route_metrics\nORDER BY\n  total_revenue DESC"
+    },
+    {
+      "name": "operational_kpis",
+      "displayName": "Operational KPIs",
+      "query": "SELECT\n  SUM(total_flights) as total_flights,\n  AVG(on_time_percentage) as avg_on_time_rate,\n  AVG(cancellation_rate) as avg_cancellation_rate,\n  AVG(avg_delay_minutes) as avg_delay\nFROM\n  workspace.skyheight_gold.gold_flight_performance_daily"
+    },
+    {
+      "name": "delay_causes",
+      "displayName": "Delay Analysis by Cause",
+      "query": "SELECT\n  SUM(weather_delays) as weather_delays,\n  SUM(technical_delays) as technical_delays,\n  SUM(air_traffic_delays) as air_traffic_delays,\n  SUM(crew_delays) as crew_delays\nFROM\n  workspace.skyheight_gold.gold_flight_performance_daily"
+    }
+  ],
+  "widgets": [
+    {
+      "name": "total_revenue",
+      "title": "Total Revenue",
+      "type": "counter",
+      "dataset": "kpi_summary",
+      "value": "SUM(total_revenue)",
+      "format": "currency"
+    },
+    {
+      "name": "total_bookings",
+      "title": "Total Bookings",
+      "type": "counter",
+      "dataset": "kpi_summary",
+      "value": "SUM(total_bookings)",
+      "format": "number"
+    },
+    {
+      "name": "total_flights",
+      "title": "Total Flights",
+      "type": "counter",
+      "dataset": "operational_kpis",
+      "value": "SUM(total_flights)",
+      "format": "number"
+    },
+    {
+      "name": "on_time_rate",
+      "title": "On-Time Arrival Rate",
+      "type": "counter",
+      "dataset": "operational_kpis",
+      "value": "AVG(avg_on_time_rate)",
+      "format": "percentage"
+    },
+    {
+      "name": "revenue_by_class",
+      "title": "Revenue by Booking Class",
+      "type": "bar",
+      "dataset": "revenue_summary",
+      "x": "booking_class",
+      "y": "SUM(total_revenue)"
+    },
+    {
+      "name": "revenue_trends",
+      "title": "Revenue Trends Over Time",
+      "type": "line",
+      "dataset": "revenue_summary",
+      "x": "booking_date",
+      "y": "SUM(total_revenue)"
+    },
+    {
+      "name": "top_routes",
+      "title": "Top Routes by Revenue",
+      "type": "table",
+      "dataset": "route_metrics",
+      "columns": ["route", "total_revenue", "total_flights", "load_factor_percentage", "avg_delay_minutes"]
+    },
+    {
+      "name": "load_factor",
+      "title": "Avg Load Factor",
+      "type": "counter",
+      "dataset": "route_metrics",
+      "value": "AVG(load_factor_percentage)",
+      "format": "percentage"
+    },
+    {
+      "name": "total_passengers",
+      "title": "Total Passengers",
+      "type": "counter",
+      "dataset": "kpi_summary",
+      "value": "SUM(total_passengers)",
+      "format": "number"
+    },
+    {
+      "name": "avg_delay",
+      "title": "Avg Delay (Minutes)",
+      "type": "counter",
+      "dataset": "operational_kpis",
+      "value": "AVG(avg_delay)",
+      "format": "number"
+    },
+    {
+      "name": "cancellation_rate",
+      "title": "Cancellation Rate",
+      "type": "counter",
+      "dataset": "operational_kpis",
+      "value": "AVG(avg_cancellation_rate)",
+      "format": "percentage"
+    },
+    {
+      "name": "delay_causes",
+      "title": "Flight Delays by Cause",
+      "type": "table",
+      "dataset": "delay_causes",
+      "columns": ["weather_delays", "technical_delays", "air_traffic_delays", "crew_delays"]
+    }
+  ],
+  "key_metrics": {
+    "total_revenue": "$210.6M",
+    "total_bookings": "393,860",
+    "total_flights": "2,201",
+    "on_time_rate": "83.6%",
+    "load_factor": "75.6%",
+    "total_passengers": "344,500",
+    "avg_delay": "12.7 minutes",
+    "cancellation_rate": "2.4%"
+  },
+  "source_tables": [
+    "workspace.skyheight_gold.gold_revenue_summary",
+    "workspace.skyheight_gold.gold_flight_performance_daily",
+    "workspace.skyheight_gold.gold_route_metrics"
+  ],
+  "instructions": "Import this configuration into Databricks Lakeview to recreate the executive dashboard. All queries reference the gold layer tables in Unity Catalog."
+}
