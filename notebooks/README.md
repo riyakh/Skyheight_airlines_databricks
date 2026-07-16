@@ -6,8 +6,6 @@ This folder contains the analysis notebooks for the SkyHeight Airlines Data Anal
 
 ### 1. SkyHeight Operational KPIs
 **File**: Available in Databricks workspace  
-**Location**: `/Users/riyukhandelwal@gmail.com/skyheight_airlines_data_pipeline_a7c5944f/explorations/SkyHeight Operational KPIs`  
-**Cells**: 27
 
 **Analysis Sections:**
 1. **Flight Delay Analysis** - Comprehensive delay metrics with visualizations
@@ -36,8 +34,6 @@ This folder contains the analysis notebooks for the SkyHeight Airlines Data Anal
 
 ### 2. SkyHeight Flight Delay Analysis  
 **File**: Available in Databricks workspace  
-**Location**: `/Users/riyukhandelwal@gmail.com/skyheight_airlines_data_pipeline_a7c5944f/explorations/SkyHeight Flight Delay Analysis`  
-**Cells**: 1 (comprehensive analysis)
 
 **Analysis Sections:**
 1. **KPI Summary Dashboard** - 6 key operational metrics with gauges
@@ -58,27 +54,6 @@ This folder contains the analysis notebooks for the SkyHeight Airlines Data Anal
 - Cancellation Rate: 2.4%
 - Fleet Load Factor: 75.6%
 
----
-
-## How to Import
-
-### Option 1: Direct Link (Databricks Workspace)
-Navigate to the notebook locations above in your Databricks workspace.
-
-### Option 2: Export from Workspace
-1. Open the notebook in Databricks
-2. Click File → Export → Source file (.py)
-3. Save to this directory
-
-### Option 3: Clone from Workspace
-Use Databricks CLI or Repos to sync notebooks:
-```bash
-databricks workspace export-dir \
-  "/Users/riyukhandelwal@gmail.com/skyheight_airlines_data_pipeline_a7c5944f/explorations" \
-  "./notebooks" --profile YOUR_PROFILE
-```
-
----
 
 ## Running the Notebooks
 
@@ -120,8 +95,3 @@ Each notebook generates:
 - ✅ Multiple visualization charts
 - ✅ Summary statistics and insights
 - ✅ Actionable recommendations
-
----
-
-**Last Updated**: July 16, 2026  
-**Status**: ✅ Production Ready
