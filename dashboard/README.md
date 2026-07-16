@@ -57,18 +57,6 @@ All dashboard datasets query the gold layer tables:
 2. Click **Create Dashboard**
 3. Import using the queries and widget configs from `dashboard_config.json`
 
-### Option 2: From Existing Dashboard
-The dashboard already exists in the workspace at:
-```
-/Users/riyukhandelwal@gmail.com/SkyHeight Airlines Executive Dashboard.lvdash.json
-```
-
-### Option 3: Recreate Manually
-Use the configuration file as a reference to:
-1. Create each dataset with the provided SQL queries
-2. Add widgets with the specified types and configurations
-3. Arrange widgets on the canvas
-
 ## Prerequisites
 
 - Databricks workspace access
@@ -94,6 +82,3 @@ Modify `dashboard_config.json` to:
 
 ---
 
-**Dashboard Location**: `/Users/riyukhandelwal@gmail.com/SkyHeight Airlines Executive Dashboard.lvdash.json`  
-**Last Updated**: July 16, 2026  
-**Status**: ✅ Production Ready
